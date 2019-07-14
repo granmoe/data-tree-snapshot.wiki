@@ -6,8 +6,6 @@ Test ids are a particularly good fit for you if the nature of your app is such t
 
 (Note: you may want to consider using [accessible or semantic queries in your tests](https://testing-library.com/docs/guide-which-query) if they're enough to get the job done for your app (probably the case if there's little to no client-specific or user-specific wording, configurability, internationalization, etc). As with anything else, `printTestIdTree` may or may not be right for your use case.)
 
-[Discussion with Kent C. Dodds on data-testids vs other selectors](https://twitter.com/GraynMoog/status/1149869599825047552)
-
 # Intro
 
 Create the smallest possible representation of what test ids are contained in a DOM element and within other test ids within that DOM element. `printTestIdTree` only preserves ancestor/descendant relationships because it is used to assert that a given test id _contains_ another test id or test ids. This compacted tree structure is created recursively for the entire DOM tree within the given DOM element or data-testid string.
