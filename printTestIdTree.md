@@ -1,6 +1,4 @@
-# printTestIdTree
-
-## Who This Tool is For
+# Who This Tool is For
 
 This helper assumes that you make heavy use of `data-testid` attributes for testing. The reason to use them is to [make your frontend and end-to-end tests resilient to change](https://kentcdodds.com/blog/making-your-ui-tests-resilient-to-change). As a bonus, they may simultaneously be used as convenient handles for things like analytics.
 
@@ -10,11 +8,11 @@ Test ids are a particularly good fit for you if the nature of your app is such t
 
 [Discussion with Kent C. Dodds on data-testids vs other selectors](https://twitter.com/GraynMoog/status/1149869599825047552)
 
-## Intro
+# Intro
 
 Create the smallest possible representation of what test ids are contained in a DOM element and within other test ids within that DOM element. `printTestIdTree` only preserves ancestor/descendant relationships because it is used to assert that a given test id _contains_ another test id or test ids. This compacted tree structure is created recursively for the entire DOM tree within the given DOM element or data-testid string.
 
-## Basic Example
+# Basic Example
 
 This HTML:
 
@@ -48,11 +46,11 @@ parent
   yet-another-child
 ```
 
-## Examples
+# Examples
 
 There are some good examples in the [tests for this helper](https://github.com/granmoe/data-tree-snapshot/blob/master/src/print-test-id-tree/index.test.js)!
 
-## Usage
+# Usage
 
 ```
 npm install get-test-id-tree -D
@@ -97,7 +95,7 @@ test('example from the README', () => {
 })
 ```
 
-## Motivation
+# Motivation
 
 If you use data-testids a lot for testing (and possibly other things, like analytics), and your app has a high volume of complex conditional rendering across various scenarios based on multitudinous factors like feature flags, types of client / user, and responsive designs, in addition to your standard UI logic, then you may have tests that look like this:
 
