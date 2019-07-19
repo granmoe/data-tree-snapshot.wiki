@@ -51,13 +51,13 @@ There are some good examples in the [tests for this helper](https://github.com/g
 # Usage
 
 ```
-npm install get-test-id-tree -D
+npm install data-tree-snapshot -D
 ```
 
 ```js
 import React from 'react'
 import { render } from '@testing-library/react'
-import getTestIdTree from 'get-test-id-tree'
+import { printTestIdTree } from 'data-tree-snapshot'
 
 test('example from the README', () => {
   render(
@@ -81,7 +81,7 @@ test('example from the README', () => {
   )
 
   // 👇 You can pass either a data-testid string or an element itself
-  expect(getTestIdTree('root')).toMatchInlineSnapshot(`
+  expect(printTestIdTree('root')).toMatchInlineSnapshot(`
     "
     parent
       child
@@ -116,11 +116,11 @@ expect(getByTestId('baz')).toBeFalsy()
 expect(getByTestId('quux')).toBeTruthy()
 ```
 
-`get-test-id-tree` turns that into this:
+`printTestIdTree` turns that into this:
 
 ```js
 // You can always use a normal, separate snapshot via toMatchSnapshot also
-expect(getTestIdTree('wrapper')).toMatchInlineSnapshot(`
+expect(printTestIdTree('wrapper')).toMatchInlineSnapshot(`
 "
 section-a
 section-b
